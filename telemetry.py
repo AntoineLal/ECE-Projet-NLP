@@ -5,20 +5,23 @@ import time
 import uuid
 from logging.handlers import RotatingFileHandler
 from pathlib import Path
+from threading import Lock
 
 LOG_DIR = Path(__file__).parent / "data" / "logs"
 RUNS = LOG_DIR / "runs.jsonl"
 APP_LOG = LOG_DIR / "app.log"
+_LOGGER_LOCK = Lock()
 
 
 def get_logger() -> logging.Logger:
     lg = logging.getLogger("sport-reco")
-    if not lg.handlers:
-        LOG_DIR.mkdir(parents=True, exist_ok=True)
-        lg.setLevel(logging.DEBUG)
-        h = RotatingFileHandler(APP_LOG, maxBytes=1_000_000, backupCount=2, encoding="utf-8")
-        h.setFormatter(logging.Formatter("%(asctime)s | %(levelname)s | %(message)s"))
-        lg.addHandler(h)
+    with _LOGGER_LOCK:
+        if not lg.handlers:
+            LOG_DIR.mkdir(parents=True, exist_ok=True)
+            lg.setLevel(logging.DEBUG)
+            h = RotatingFileHandler(APP_LOG, maxBytes=1_000_000, backupCount=2, encoding="utf-8")
+            h.setFormatter(logging.Formatter("%(asctime)s | %(levelname)s | %(message)s"))
+            lg.addHandler(h)
     return lg
 
 
@@ -28,7 +31,8 @@ def log_run(profile, out, engine_mode: str) -> str:
         "id": uuid.uuid4().hex[:8], "ts": time.time(), "engine": engine_mode,
         "text": profile.text,
         "profile": {k: getattr(profile, k) for k in ("endurance", "force", "mobilite", "motivation", "experience",
-                                                       "sessions_per_week", "minutes")},
+                                                       "sessions_per_week", "minutes", "quick_environment",
+                                                       "quick_solo", "quick_budget")},
         "signals": {"goals": R.goals, "goal_zones": R.goal_zones, "formats": R.formats, "envs": R.envs,
                     "families": R.families, "disliked": R.disliked_families + R.disliked_formats,
                     "impact_tol": R.impact_tol, "no_contact": R.no_contact, "no_water": R.no_water,

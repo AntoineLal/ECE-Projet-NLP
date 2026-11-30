@@ -83,17 +83,15 @@ def render(out, profile_text: str):
     A = out["anatomy"]
     kept = [a for a in A if a["retained"]]
     fifth = next((a for a in kept if a["rank"] == 5), None)
-    st.header("🔍 Pourquoi ce résultat ? Comprendre chaque décision")
-    st.caption("Choisissez n'importe quel sport (recommandé, écarté ou non retenu) pour voir exactement ce qui a joué.")
+    st.header("Détail du classement")
+    st.caption("Choisissez un sport pour comprendre sa place dans le classement ou son exclusion.")
 
     # ---- entonnoir
-    c = st.columns([1, 0.15, 1, 0.15, 1])
+    c = st.columns(3)
     c[0].metric("Activités étudiées", out["n_total"])
-    c[1].markdown("### →")
-    c[2].metric("Compatibles avec vos contraintes", out["n_kept"], delta=f"-{out['n_total'] - out['n_kept']} écartées",
+    c[1].metric("Activités compatibles", out["n_kept"], delta=f"-{out['n_total'] - out['n_kept']} écartées",
                 delta_color="off")
-    c[3].markdown("### →")
-    c[4].metric("Recommandées", len(out["results"]))
+    c[2].metric("Recommandations", len(out["results"]))
     if out.get("relaxed"):
         st.warning("Peu d'activités respectaient votre blessure : des sports très doux qui sollicitent la zone concernée "
                    "ont été acceptés en dernier recours (marqués ⚠). Validez-les avec un professionnel de santé.")

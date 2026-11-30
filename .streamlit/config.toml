@@ -3,3 +3,10 @@ fileWatcherType = "none"
 
 [browser]
 gatherUsageStats = false
+
+[theme]
+base = "light"
+primaryColor = "#346453"
+backgroundColor = "#FCFBF7"
+secondaryBackgroundColor = "#EEF2EC"
+textColor = "#1F2C27"

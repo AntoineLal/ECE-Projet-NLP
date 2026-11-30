@@ -10,12 +10,10 @@ import streamlit as st
 
 import bonus_chatbot as bc
 import bonus_llm as bl
-from engine import BLOCK_LABELS, BLOCKS
 from llm_config import LLMSettings
 
-ASSISTANT_INTRO = ("Bonjour ! Je peux modifier votre profil et relancer le moteur NLP, ou répondre à vos questions sur les "
-                   "sports. Exemples : « Je ne veux aucun sport aquatique. », « Je veux uniquement des sports individuels. », "
-                   "« Finalement, j'accepte aussi les sports collectifs. »")
+ASSISTANT_INTRO = ("Une préférence à ajouter ou une question sur un sport ? "
+                   "Essayez « Je préfère pratiquer en intérieur » ou « Pourquoi ce sport ? ».")
 
 
 def _budget(settings: LLMSettings) -> bl.CallBudget:
@@ -26,11 +24,11 @@ def _budget(settings: LLMSettings) -> bl.CallBudget:
 
 # ------------------------------------------------------------------ bonus A
 def render_explain_button(out: dict, res, settings: LLMSettings) -> None:
-    """Bouton « Expliquer cette recommandation avec l'IA » sous une carte de sport."""
+    """Explication personnalisée d'une recommandation."""
     cache = st.session_state.setdefault("ia_cache", {})
     key = bl.cache_key(out, res.name, settings)
-    clicked = st.button("✨ Expliquer avec l'IA", key=f"ia_btn_{res.sport_id}",
-                        help="Un modèle de langage rédige une explication à partir des scores déjà calculés.")
+    clicked = st.button("Obtenir une explication personnalisée", key=f"ia_btn_{res.sport_id}",
+                        help="Une explication rédigée à partir des scores déjà calculés.")
     if clicked and key not in cache:
         with st.spinner("Rédaction de l'explication…"):
             cache[key] = bl.explain_sport(out, res.name, settings, budget=_budget(settings))
@@ -38,17 +36,10 @@ def render_explain_button(out: dict, res, settings: LLMSettings) -> None:
         return
     ex = cache[key]
     if ex["source"] == "llm":
-        with st.container(border=True):
-            st.markdown("**✨ Explication générée par l'IA**")
-            st.caption(f"Modèle : {settings.describe()} · texte rédigé à partir des scores calculés par le moteur NLP, "
-                       "vérifié avant affichage. Il ne modifie pas le classement.")
-            st.write(ex["text"])
+        st.caption("Explication rédigée avec Gemini à partir des résultats du classement.")
     else:
-        st.info(f"Explication construite à partir des résultats du moteur NLP (IA non utilisée : {ex['reason']}).")
-        st.write(ex["text"])
-        with st.expander("Détail des critères calculés par le moteur"):
-            for line in ex["lines"]:
-                st.markdown(f"{'✅' if line['ok'] else '⚠️'} **{line['block']}** — {line['text']}")
+        st.caption("Explication calculée à partir des résultats du classement.")
+    st.write(ex["text"])
 
 
 # ------------------------------------------------------------------ bonus B : affichage d'une réponse
@@ -99,37 +90,39 @@ def _render_card(card: dict) -> None:
 
 
 # ------------------------------------------------------------------ bonus B : conversation
+def _reset_chat() -> None:
+    st.session_state["profile"] = bc.reset_profile(st.session_state["base_profile"])
+    st.session_state["chat"] = []
+    st.session_state["chat_reset_notice"] = "Profil de départ rétabli. La conversation a été effacée."
+
+
 def render_chat(out: dict, profile, engine, weights: dict, settings: LLMSettings) -> None:
     """Espace de conversation. Une modification valide met le profil à jour et relance le moteur."""
     chat = st.session_state.setdefault("chat", [])
-    st.caption("Votre message est lu par des règles et, si l'IA est configurée, par Gemini qui ne renvoie qu'un contrat "
-               "JSON validé. Ne saisissez pas d'informations d'identité.")
-    if not chat:
-        with st.chat_message("assistant"):
-            st.markdown(ASSISTANT_INTRO)
-    for m in chat:
-        with st.chat_message(m["role"]):
-            if m.get("interpretations"):
-                with st.expander("🧠 Ce que j'ai compris", expanded=True):
-                    for i in m["interpretations"]:
-                        st.write("• " + i["comprend"])
-            if m.get("text"):
-                st.markdown(m["text"])
-            if m.get("tag"):
-                st.caption(m["tag"])
-            if m.get("card"):
-                _render_card(m["card"])
-            for q in m.get("precisions", []):
-                st.write("❓ " + q)
+    if settings.provider == "gemini" and settings.has_gemini_key and settings.chat_use_llm:
+        st.caption("Gemini peut interpréter votre demande. Évitez les informations qui permettent de vous identifier.")
+    if chat:
+        st.button("Revenir à mon profil initial", key="reset_chat", on_click=_reset_chat,
+                  help="Efface la conversation et rétablit le profil du questionnaire.")
 
-    if st.button("↩️ Réinitialiser les modifications de la conversation",
-                 help="Revient au profil du questionnaire. Le questionnaire lui-même n'est pas effacé."):
-        base = st.session_state.get("base_profile")
-        if base is not None:
-            st.session_state["profile"] = bc.reset_profile(base)
-            chat.append({"role": "assistant", "text": "Modifications de la conversation réinitialisées : le profil est revenu "
-                                                       "à celui du questionnaire.", "tag": "Réinitialisation"})
-            st.rerun()
+    if not chat:
+        st.caption(ASSISTANT_INTRO)
+    else:
+        with st.container(height=360):
+            for message in chat:
+                with st.chat_message(message["role"]):
+                    if message.get("text"):
+                        st.markdown(message["text"])
+                    for question in message.get("precisions", []):
+                        st.write(question)
+                    if any(message.get(key) for key in ("interpretations", "tag", "card")):
+                        with st.expander("Détail de la réponse"):
+                            for item in message.get("interpretations", []):
+                                st.write("• " + item["comprend"])
+                            if message.get("card"):
+                                _render_card(message["card"])
+                            if message.get("tag"):
+                                st.caption(message["tag"])
 
     msg = st.chat_input("Ex. : je ne veux aucun sport aquatique…")
     if not msg:

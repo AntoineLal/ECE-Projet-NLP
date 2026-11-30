@@ -3,10 +3,13 @@
 Chaque modèle NLP est chargé une seule fois et mis en cache séparément (st.cache_resource).
 """
 import time
+from concurrent.futures import Future
+from pathlib import Path
+from threading import Thread
 
 import streamlit as st
 
-from engine import Recommender
+from engine import CACHE_DIR, Recommender
 from telemetry import get_logger
 
 # Les deux modèles comparés. hf=None : TF-IDF seul, sans réseau de neurones.
@@ -30,9 +33,23 @@ def normalize_model_key(raw: str | None) -> str:
 
 class SentenceEmbedder:
     def __init__(self, key: str):
+        from huggingface_hub import try_to_load_from_cache
         from sentence_transformers import SentenceTransformer
+
         self.key = key
         self.name = MODELS[key]["hf"]
+        weights = try_to_load_from_cache(
+            f"sentence-transformers/{self.name}",
+            "model.safetensors",
+            cache_dir=CACHE_DIR / "huggingface" / "hub",
+        )
+        if isinstance(weights, str):
+            try:
+                self.model = SentenceTransformer(str(Path(weights).parent), local_files_only=True)
+                return
+            except OSError:
+                # Un snapshot partiel peut contenir les poids sans le reste du modèle.
+                pass
         self.model = SentenceTransformer(self.name)
 
     def encode(self, texts):
@@ -53,7 +70,25 @@ def build_engine(key: str):
         return Recommender(None), str(e), time.perf_counter() - t
 
 
-@st.cache_resource(show_spinner="Chargement du modèle et indexation des sports…")
+@st.cache_resource(show_spinner=False)
+def start_engine(key: str = DEFAULT_MODEL) -> Future:
+    """Lance une seule préparation par modèle pour le processus Streamlit."""
+    pending = Future()
+
+    def load() -> None:
+        try:
+            pending.set_result(build_engine(key))
+        except Exception as exc:
+            pending.set_exception(exc)
+
+    Thread(target=load, name=f"sport-engine-{key}", daemon=True).start()
+    return pending
+
+
 def get_engine(key: str = DEFAULT_MODEL):
     """Retourne (moteur, erreur, secondes de démarrage) pour le modèle choisi, en cache."""
-    return build_engine(key)
+    pending = start_engine(key)
+    if pending.done():
+        return pending.result()
+    with st.spinner("Préparation du moteur de recommandation…"):
+        return pending.result()

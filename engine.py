@@ -168,6 +168,9 @@ class UserProfile:
     excluded_infrastructures: list = field(default_factory=list)  # lieux indisponibles (mer, stade, piscine…)
     excluded_groups: list = field(default_factory=list)           # groupes de sports refusés (clés de GROUPS)
     liked_groups: list = field(default_factory=list)              # groupes de sports appréciés (préférence souple)
+    quick_environment: str | None = None
+    quick_solo: bool = False
+    quick_budget: int | None = None
 
 
 @dataclass
@@ -295,6 +298,8 @@ class Recommender:
         if p.budget_seance_max is None and sig.budget is not None:
             p = replace(p, budget_seance_max=sig.budget)
             notes.append(f"Budget de {sig.budget} € par séance détecté dans votre texte")
+        if p.quick_budget is not None and (p.budget_seance_max is None or p.quick_budget < p.budget_seance_max):
+            p = replace(p, budget_seance_max=p.quick_budget)
         ab = {"endurance": p.endurance, "force": p.force, "souplesse": p.mobilite}
         for cap, delta in sig.condition_adj.items():
             new = int(min(5, max(1, ab[cap] + delta)))
@@ -369,6 +374,12 @@ class Recommender:
     def filter_hard(self, R: Resolved, relax_injury: bool = False) -> tuple[np.ndarray, dict]:
         keep = np.ones(len(self.df), bool)
         reasons: dict[str, list[str]] = {}
+        environment = R.p.quick_environment
+        blocked_environments = set(R.p.excluded_environments)
+        if R.no_indoor:
+            blocked_environments.add("intérieur")
+        if R.no_outdoor:
+            blocked_environments.add("extérieur")
         for i, r in self.df.iterrows():
             why = []
             if R.no_contact and r.niveau_contact >= 2:
@@ -387,6 +398,12 @@ class Recommender:
                 why.append("uniquement en extérieur")
             if R.no_indoor and R.p.environnement == "indifférent" and "extérieur" not in r.environnement_l:
                 why.append("uniquement en intérieur")
+            if environment in blocked_environments:
+                why.append(f"Le filtre « {environment} » contredit une limite de votre profil")
+            elif environment and environment not in r.environnement_l:
+                why.append(f"Ce sport ne se pratique pas en {environment}")
+            if R.p.quick_solo and (not r.solo_possible or "individuel" in R.p.excluded_formats):
+                why.append("Ce sport ne répond pas au filtre « Pratique en solo »")
             ov = set(_n(z) for z in R.spare_hard) & set(r.zones_corps_sollicitees_l)
             inj = set(_n(z) for z in R.injured) & ov
             gentle_enough = r.intensite_loisir_1_5 <= 2 and r.impacts_1_3 == 1 and r.force_1_5 <= 2
