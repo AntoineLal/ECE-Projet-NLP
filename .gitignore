@@ -11,3 +11,6 @@ data/disciplines.xlsx
 # Secrets : ne jamais committer
 .env
 .streamlit/secrets.toml
+
+# Livrables de présentation versionnés
+!docs/presentation.pdf
