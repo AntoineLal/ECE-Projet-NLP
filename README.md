@@ -4,7 +4,7 @@ Projet ECE ING5 *Data & IA* — **Analyse sémantique et systèmes intelligents 
 
 L’application propose jusqu’à cinq activités sportives à partir d’un profil rédigé librement en français. Elle compare les objectifs, le niveau, les préférences et les limites de la personne aux fiches de 146 sports, puis explique chaque recommandation.
 
-📄 [Support de présentation (PDF)](docs/presentation.pdf) · 🎬 [Vidéo de démonstration](docs/demo/demo.mp4)
+📄 [Support de présentation (PDF)](docs/presentation.pdf) · ✏️ [Version modifiable (PowerPoint, vidéo intégrée)](docs/presentation.pptx) · 🎬 [Vidéo de démonstration](docs/demo/demo.mp4)
 
 ## Le sujet et notre choix
 
