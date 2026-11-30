@@ -19,19 +19,18 @@ LOG_DIR = Path(__file__).parent / "data" / "logs"
 BENCH = LOG_DIR / "benchmark.jsonl"
 
 
-def level_for(text: str) -> str:
-    """Même règle que le panneau Admin : niveau déduit du texte des scénarios."""
-    return "confirmé" if "confirmé" in text else ("régulier" if "salle de sport" in text else "occasionnel")
-
-
 def run_model(engine, personas=PERSONAS) -> list[dict]:
     rows = []
-    for name, text, check in personas:
+    for persona in personas:
         t0 = time.perf_counter()
-        o = engine.recommend(UserProfile(text=text, experience=level_for(text)))
+        o = engine.recommend(persona.profile)
         ms = (time.perf_counter() - t0) * 1000
-        rows.append({"persona": name, "ok": bool(check(o, engine.df)), "ms": round(ms, 1),
-                     "top5": [r.name for r in o["results"]], "n_kept": int(o["n_kept"])})
+        top = [r.name for r in o["results"]]
+        n_kept = int(o["n_kept"])
+        expected_size = 5 if persona.demo_label else min(5, n_kept)
+        ok = bool(top) and len(top) == expected_size and bool(persona.check(o, engine.df))
+        rows.append({"persona": persona.expectation, "ok": ok, "ms": round(ms, 1),
+                     "top5": top, "n_kept": n_kept})
     return rows
 
 

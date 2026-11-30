@@ -30,7 +30,7 @@ st.title("📖 Présentation du projet")
 st.caption("Recommandation d'activités sportives par analyse sémantique d'un profil écrit en langage naturel.")
 if err_sb:
     st.warning("SBERT n'a pas pu être chargé, les parties SBERT sont indisponibles : " + err_sb[:150])
-tabs = st.tabs(["1 · Le sujet", "2 · Les données", "3 · Entraînement", "4 · Score de similarité", "5 · TF-IDF vs SBERT"])
+tabs = st.tabs(["1 · Le sujet", "2 · Les données", "3 · Modèles NLP", "4 · Score de similarité", "5 · TF-IDF vs SBERT"])
 
 # ====================================================================== 1. SUJET
 with tabs[0]:
@@ -96,7 +96,7 @@ with tabs[1]:
 
 # ====================================================================== 3. ENTRAÎNEMENT
 with tabs[2]:
-    st.header("⚙️ Entraînement des modèles")
+    st.header("Préparation des modèles")
     st.write("Les deux modèles ne sont pas entraînés de la même façon : TF-IDF est **ajusté sur nos données**, "
              "SBERT est **pré-entraîné** puis utilisé tel quel (pas de fine-tuning).")
     a, b_ = st.columns(2)
@@ -260,8 +260,8 @@ with tabs[4]:
         fig.update_layout(barmode="group", yaxis_range=[0, 1], height=340, legend_orientation="h", legend_y=1.2,
                           margin=dict(t=30))
         st.plotly_chart(fig, use_container_width=True)
-        st.caption("**Scénarios** : filtres stricts (genou fragile, pas de contact, budget…), traités par des règles, donc "
-                   "indépendants du modèle. **Précision@5** : part du top 5 dans la famille attendue (14 intentions). "
+        st.caption("**Scénarios** · cohérence du top 5 avec les objectifs et les contraintes de chaque profil. "
+                   "**Précision@5** · part du top 5 dans la famille attendue (14 intentions). "
                    "**Robustesse** : accord des top 5 entre trois formulations d'une même intention. "
                    "Jeu de test modeste : un écart inférieur à 0,05 n'est pas significatif.")
         d_p, d_r = res[DEFAULT_MODEL]["p5"] - res["tfidf"]["p5"], res[DEFAULT_MODEL]["para"] - res["tfidf"]["para"]

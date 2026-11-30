@@ -812,6 +812,12 @@ def profile_view(profile: UserProfile) -> dict:
         strict.append("articulations douloureuses : " + ", ".join(profile.injured_joints))
     if profile.budget_seance_max is not None:
         strict.append(f"budget max {profile.budget_seance_max} € par séance")
+    if profile.quick_environment:
+        strict.append(f"filtre de lieu · {profile.quick_environment}")
+    if profile.quick_solo:
+        strict.append("filtre de pratique en solo")
+    if profile.quick_budget is not None:
+        strict.append(f"filtre de budget · {profile.quick_budget} € par séance")
     soft = []
     if profile.env_preference:
         soft.append(f"environnement préféré : {profile.env_preference} (favorisé, non exclusif)")
