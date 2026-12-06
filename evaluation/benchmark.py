@@ -9,13 +9,13 @@ from pathlib import Path
 
 import numpy as np
 
-from engine import UserProfile
-from gold import GOLD, PARAPHRASES
-from personas import PERSONAS
-from shared import MODELS, build_engine, model_label
-from telemetry import get_logger
+from recommender.engine import UserProfile
+from evaluation.gold import GOLD, PARAPHRASES
+from evaluation.personas import PERSONAS
+from recommender.shared import MODELS, build_engine, model_label
+from recommender.telemetry import get_logger
 
-LOG_DIR = Path(__file__).parent / "data" / "logs"
+LOG_DIR = Path(__file__).resolve().parent.parent / "data" / "logs"
 BENCH = LOG_DIR / "benchmark.jsonl"
 
 

@@ -4,7 +4,7 @@ Projet ECE ING5 *Data & IA* — **Analyse sémantique et systèmes intelligents 
 
 L’application propose jusqu’à cinq activités sportives à partir d’un profil rédigé librement en français. Elle compare les objectifs, le niveau, les préférences et les limites de la personne aux fiches de 146 sports, puis explique chaque recommandation.
 
-📄 [Support de présentation (PDF)](docs/presentation.pdf) · ✏️ [Version modifiable (PowerPoint, vidéo intégrée)](docs/presentation.pptx) · 🎬 [Vidéo de démonstration](docs/demo/demo.mp4)
+📄 [Support de présentation (PDF)](docs/presentation.pdf) · ✏️ [Version modifiable (PowerPoint, vidéo intégrée)](docs/presentation.pptx) · 🎬 [Vidéo de démonstration](docs/demo/demo.mp4) · 📓 [Notebook du pipeline](notebooks/pipeline_semantique.ipynb)
 
 ## Le sujet et notre choix
 
@@ -92,20 +92,41 @@ La page **Présentation** explique les modèles avec des exemples. La page **Adm
 
 ## Organisation du code
 
-| Fichier | Rôle |
-| --- | --- |
-| `app.py` | Questionnaire Streamlit, résultats et visualisations |
-| `extraction.py` | Lecture du texte : objectifs, limites, négations, routage par bloc |
-| `preprocess.py` | Normalisation, mots vides, racinisation (NLTK) |
-| `engine.py` | Filtrage, similarités TF-IDF / SBERT, score pondéré, explications |
-| `shared.py` | Chargement et cache des modèles |
-| `explain_ui.py` | Vue « Détail du classement » |
-| `bonus_llm.py`, `bonus_chatbot.py`, `bonus_ui.py`, `llm_config.py` | Bonus Gemini : explications et assistant |
-| `personas.py`, `gold.py`, `benchmark.py` | Profils de test, jeu d’évaluation et comparaison des modèles |
-| `pages/` | Pages *Présentation* et *Admin* |
+```text
+ECE-Projet-NLP/
+├── app.py                  # point d’entrée Streamlit : questionnaire, résultats, visualisations
+├── pages/                  # pages annexes Streamlit (Présentation, Admin)
+├── recommender/            # cœur NLP : du texte au classement
+│   ├── preprocess.py       #   normalisation, mots vides, racinisation (NLTK)
+│   ├── extraction.py       #   objectifs, limites, négations, routage des phrases par bloc
+│   ├── engine.py           #   filtrage, similarités TF-IDF / SBERT, score pondéré, explications
+│   ├── shared.py           #   chargement et cache des modèles
+│   └── telemetry.py        #   journaux et historique des recherches
+├── ui/                     # composants d’interface réutilisés par app.py
+│   ├── explain_ui.py       #   vue « Détail du classement »
+│   └── bonus_ui.py         #   affichage des bonus IA (explication, assistant)
+├── bonus/                  # bonus IA générative (Gemini), facultatif
+│   ├── llm_config.py       #   lecture de la configuration (.env)
+│   ├── bonus_llm.py        #   appel au LLM et explications vérifiées
+│   └── bonus_chatbot.py    #   assistant conversationnel
+├── evaluation/             # profils de test et comparaison des modèles
+│   ├── personas.py         #   19 scénarios de profils
+│   ├── gold.py             #   intentions annotées et paraphrases
+│   └── benchmark.py        #   banc d’essai TF-IDF / MiniLM / CamemBERT / MPNet
+├── notebooks/
+│   └── pipeline_semantique.ipynb  # le pipeline NLP pas à pas, avec ses sorties
+├── data/
+│   ├── sports.xlsx         # jeu de données de référence (146 sports × 41 attributs)
+│   └── archive/            # première version du jeu de données (70 sports), non utilisée
+├── docs/                   # documentation, support de présentation, vidéo de démo
+└── tests/                  # tests unitaires et tests de l’interface
+```
+
+L’application se lance toujours depuis la racine (`streamlit run app.py`) ; le banc d’essai se lance avec `python -m evaluation.benchmark`.
 
 ## Documentation
 
+- [Notebook : le pipeline sémantique pas à pas](notebooks/pipeline_semantique.ipynb) — jeu de données, prétraitement, interprétation du texte, TF-IDF vs SBERT, similarité cosinus par bloc, vérification de la formule de score, top 5 expliqué, visualisations et évaluation. Il appelle le code de `recommender/` et s’ouvre avec `python -m pip install notebook` puis `jupyter notebook notebooks/pipeline_semantique.ipynb`.
 - [Architecture, données et calcul des recommandations](docs/architecture.md)
 - [Préparation de TF-IDF et SBERT, profils et évaluation](docs/modeles-nlp.md)
 - [Assistant conversationnel, explications et configuration Gemini](docs/assistant.md)

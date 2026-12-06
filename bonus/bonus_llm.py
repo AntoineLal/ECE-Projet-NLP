@@ -21,10 +21,10 @@ from typing import Callable
 
 import requests
 
-from engine import BLOCK_LABELS, BLOCKS
-from llm_config import LLMSettings
-from preprocess import fold
-from telemetry import get_logger
+from recommender.engine import BLOCK_LABELS, BLOCKS
+from bonus.llm_config import LLMSettings
+from recommender.preprocess import fold
+from recommender.telemetry import get_logger
 
 GEMINI_URL = "https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent"
 

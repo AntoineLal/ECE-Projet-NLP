@@ -6,9 +6,9 @@ from unittest.mock import Mock, patch
 
 from streamlit.testing.v1 import AppTest
 
-from engine import Recommender, UserProfile
-from personas import DEMO_PERSONAS
-from shared import DEFAULT_MODEL
+from recommender.engine import Recommender, UserProfile
+from evaluation.personas import DEMO_PERSONAS
+from recommender.shared import DEFAULT_MODEL
 
 APP = Path(__file__).resolve().parents[1] / "app.py"
 EXAMPLE = "Je souhaite faire un sport régulier pour améliorer mon endurance et me détendre."
@@ -24,9 +24,9 @@ class QuestionnaireAndChatTests(unittest.TestCase):
         self.sbert = Future()
         tfidf = Future()
         tfidf.set_result((self.engine, None, 0.0))
-        self.enterContext(patch("shared.start_engine", side_effect=lambda key=DEFAULT_MODEL: self.sbert if key == DEFAULT_MODEL else tfidf))
-        self.get_engine = self.enterContext(patch("shared.get_engine", return_value=tfidf.result()))
-        self.logged = self.enterContext(patch("telemetry.log_run"))
+        self.enterContext(patch("recommender.shared.start_engine", side_effect=lambda key=DEFAULT_MODEL: self.sbert if key == DEFAULT_MODEL else tfidf))
+        self.get_engine = self.enterContext(patch("recommender.shared.get_engine", return_value=tfidf.result()))
+        self.logged = self.enterContext(patch("recommender.telemetry.log_run"))
         self.app = AppTest.from_file(str(APP), default_timeout=15).run()
         self.assertFalse(self.app.exception)
 

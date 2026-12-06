@@ -9,11 +9,11 @@ import plotly.graph_objects as go
 import streamlit as st
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
-from benchmark import gold_metrics, jaccard, run_model  # noqa: E402
-from engine import (BLOCK_LABELS, BLOCKS, DEFAULT_WEIGHTS, SBERT_SHARE, STRUCT_SHARE, Recommender,  # noqa: E402
+from evaluation.benchmark import gold_metrics, jaccard, run_model  # noqa: E402
+from recommender.engine import (BLOCK_LABELS, BLOCKS, DEFAULT_WEIGHTS, SBERT_SHARE, STRUCT_SHARE, Recommender,  # noqa: E402
                     UserProfile)
-from preprocess import normalize, preprocess, tokenize  # noqa: E402
-from shared import DEFAULT_MODEL, MODELS, get_engine, model_label  # noqa: E402
+from recommender.preprocess import normalize, preprocess, tokenize  # noqa: E402
+from recommender.shared import DEFAULT_MODEL, MODELS, get_engine, model_label  # noqa: E402
 
 st.set_page_config(page_title="Présentation du projet", page_icon="📖", layout="wide")
 

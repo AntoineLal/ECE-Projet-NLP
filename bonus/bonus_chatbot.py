@@ -22,12 +22,12 @@ import json
 import re
 from dataclasses import replace
 
-from bonus_llm import USER_MESSAGES, CallBudget, LLMError, Transport, call_llm
-from engine import ALL_GOALS, BLOCK_LABELS, BLOCKS, FAMILIES, GROUP_LABEL, GROUPS, INFRA_DEFS, UserProfile
-from extraction import extract_signals
-from llm_config import LLMSettings
-from preprocess import fold
-from telemetry import get_logger
+from bonus.bonus_llm import USER_MESSAGES, CallBudget, LLMError, Transport, call_llm
+from recommender.engine import ALL_GOALS, BLOCK_LABELS, BLOCKS, FAMILIES, GROUP_LABEL, GROUPS, INFRA_DEFS, UserProfile
+from recommender.extraction import extract_signals
+from bonus.llm_config import LLMSettings
+from recommender.preprocess import fold
+from recommender.telemetry import get_logger
 
 FORMATS = ["individuel", "duo", "équipe", "groupe"]
 ENVIRONMENTS = ["intérieur", "extérieur"]

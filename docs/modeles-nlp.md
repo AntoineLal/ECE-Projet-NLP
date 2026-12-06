@@ -2,11 +2,11 @@
 
 ## Préparation
 
-`engine.py` construit quatre textes pour chaque discipline à partir du catalogue, un pour chaque bloc du score. Du côté utilisateur, `extraction.route_sentences` associe chaque clause aux blocs pertinents. Le moteur ajoute les valeurs du questionnaire sous forme de phrases pour les comparer à des textes de même nature.
+`recommender/engine.py` construit quatre textes pour chaque discipline à partir du catalogue, un pour chaque bloc du score. Du côté utilisateur, `extraction.route_sentences` associe chaque clause aux blocs pertinents. Le moteur ajoute les valeurs du questionnaire sous forme de phrases pour les comparer à des textes de même nature.
 
 ### TF-IDF
 
-`preprocess.py` nettoie les espaces et les apostrophes, passe le texte en minuscules, découpe les mots, retire les mots fréquents et réduit les mots aux formes racinées avec le stemmer français de NLTK. Scikit-learn ajuste un vectoriseur TF-IDF par bloc sur les textes du catalogue, avec des termes d’un ou deux mots. Les mots caractéristiques d’une discipline prennent davantage de poids. Les profils passent ensuite dans ces vectoriseurs déjà ajustés.
+`recommender/preprocess.py` nettoie les espaces et les apostrophes, passe le texte en minuscules, découpe les mots, retire les mots fréquents et réduit les mots aux formes racinées avec le stemmer français de NLTK. Scikit-learn ajuste un vectoriseur TF-IDF par bloc sur les textes du catalogue, avec des termes d’un ou deux mots. Les mots caractéristiques d’une discipline prennent davantage de poids. Les profils passent ensuite dans ces vectoriseurs déjà ajustés.
 
 ### SBERT
 
@@ -27,22 +27,22 @@ La vue **Détail du classement** montre aussi les classements par similarité te
 
 ## Profils d’exemple
 
-[personas.py](../personas.py) définit 19 scénarios, dont sept proposés dans le questionnaire. Chaque exemple réutilise le profil complet que le banc d’essai évalue, avec ses curseurs et ses valeurs de disponibilité. Le bouton tire un autre exemple à chaque clic.
+[evaluation/personas.py](../evaluation/personas.py) définit 19 scénarios, dont sept proposés dans le questionnaire. Chaque exemple réutilise le profil complet que le banc d’essai évalue, avec ses curseurs et ses valeurs de disponibilité. Le bouton tire un autre exemple à chaque clic.
 
-[benchmark.py](../benchmark.py) contrôle la taille du classement et les propriétés attendues. Par exemple, un profil qui ne sait pas nager doit obtenir des activités hors de l’eau et au moins une activité orientée endurance. Les sept profils d’exemple requièrent chacun cinq recommandations. Pour les autres scénarios, un classement partiel est accepté s’il contient toutes les activités compatibles et au moins un résultat.
+[evaluation/benchmark.py](../evaluation/benchmark.py) contrôle la taille du classement et les propriétés attendues. Par exemple, un profil qui ne sait pas nager doit obtenir des activités hors de l’eau et au moins une activité orientée endurance. Les sept profils d’exemple requièrent chacun cinq recommandations. Pour les autres scénarios, un classement partiel est accepté s’il contient toutes les activités compatibles et au moins un résultat.
 
 ## Comparer les moteurs
 
 La page **Admin → Tests et modèles** permet de contrôler les scénarios sur un seul moteur ou de comparer les deux. La même comparaison est disponible en ligne de commande.
 
 ```bash
-python benchmark.py
+python -m evaluation.benchmark
 ```
 
 | Mesure | Calcul |
 | --- | --- |
 | Scénarios | Nombre de profils dont le classement satisfait les critères définis |
-| Précision@5 | Part des sports proposés dans les catégories attendues, moyenne sur 14 intentions de `gold.py` |
+| Précision@5 | Part des sports proposés dans les catégories attendues, moyenne sur 14 intentions de `evaluation/gold.py` |
 | Robustesse | Accord des classements entre reformulations d’une même intention, mesuré avec l’indice de Jaccard |
 | Latence | Durée de recommandation et de chargement sur la machine utilisée |
 

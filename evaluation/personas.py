@@ -4,7 +4,7 @@ from dataclasses import dataclass
 
 import pandas as pd
 
-from engine import WATER_TAGS, UserProfile
+from recommender.engine import WATER_TAGS, UserProfile
 
 
 @dataclass(frozen=True)
