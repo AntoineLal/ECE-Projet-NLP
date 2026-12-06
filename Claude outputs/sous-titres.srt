@@ -1,0 +1,104 @@
+1
+00:00:00,500 --> 00:00:06,000
+Page d'accueil : on décrit son profil sportif en texte libre.
+
+2
+00:00:06,000 --> 00:00:12,000
+Un clic sur « Essayer un profil au hasard » remplit un exemple.
+
+3
+00:00:12,000 --> 00:00:24,000
+On précise niveau et disponibilités avec des curseurs de 1 à 5.
+
+4
+00:00:24,000 --> 00:00:30,000
+Puis on lance la recherche : « Trouver mes sports ».
+
+5
+00:00:30,000 --> 00:00:36,000
+Le profil est résumé et le meilleur sport ressort : Longe-côte, 80 %.
+
+6
+00:00:36,000 --> 00:00:42,000
+Chaque fiche détaille les critères qui justifient le score.
+
+7
+00:00:42,000 --> 00:00:48,000
+Suivent la Marche active urbaine (79 %) et le Rameur en salle (78 %).
+
+8
+00:00:48,000 --> 00:00:54,000
+Une explication personnalisée est rédigée pour le sport choisi.
+
+9
+00:00:54,000 --> 00:01:00,000
+Les filtres rapides affinent le résultat : lieu, solo, budget.
+
+10
+00:01:00,000 --> 00:01:06,000
+Exemple : on ne garde que les sports en intérieur.
+
+11
+00:01:06,000 --> 00:01:12,000
+On ajoute la pratique en solo et un budget maximum par séance.
+
+12
+00:01:12,000 --> 00:01:18,000
+Le classement se met à jour avec ces contraintes.
+
+13
+00:01:18,000 --> 00:01:24,000
+De nouveaux sports apparaissent, comme la musculation en salle.
+
+14
+00:01:24,000 --> 00:01:30,000
+On efface les filtres et on ouvre « Comparer deux sports ».
+
+15
+00:01:30,000 --> 00:01:36,000
+Comparaison côte à côte : lieu, intensité, budget, objectifs.
+
+16
+00:01:36,000 --> 00:01:42,000
+« Détail du classement » : 146 sports étudiés, 108 compatibles, 5 retenus.
+
+17
+00:01:42,000 --> 00:01:48,000
+On choisit un sport pour comprendre sa place dans le classement.
+
+18
+00:01:48,000 --> 00:01:54,000
+Le score se construit bloc par bloc : forme, objectifs, préférences, contraintes.
+
+19
+00:01:54,000 --> 00:02:00,000
+Chaque règle vérifiée est détaillée, avec le tableau de tous les sports.
+
+20
+00:02:00,000 --> 00:02:06,000
+Ce graphique compare les scores par bloc des cinq sports.
+
+21
+00:02:06,000 --> 00:02:12,000
+Le radar met le profil en regard des capacités demandées par le sport.
+
+22
+00:02:12,000 --> 00:02:18,000
+La carte des affinités montre les meilleurs sports pour chaque bloc.
+
+23
+00:02:18,000 --> 00:02:30,000
+Comparaison des méthodes : TF-IDF, SBERT et moteur hybride classent différemment.
+
+24
+00:02:30,000 --> 00:02:36,000
+Dans la barre latérale, on discute avec l'assistant.
+
+25
+00:02:36,000 --> 00:02:42,000
+On lui demande : « Pourquoi le sport longe-côte ? »
+
+26
+00:02:42,000 --> 00:02:54,600
+L'assistant répond avec les critères qui favorisent ce sport.
+
