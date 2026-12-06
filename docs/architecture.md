@@ -14,10 +14,10 @@ flowchart LR
 ```
 
 1. `app.py` crée un `UserProfile` à partir du texte libre et du formulaire. Les valeurs saisies couvrent le niveau, l’endurance, la force, la mobilité, la motivation et les disponibilités.
-2. `extraction.py` reconnaît des expressions françaises, leurs négations et le contexte qui les entoure. Par exemple, « renforcer mon dos » décrit un objectif et « j’ai mal au dos » signale une zone à ménager. `engine.resolve` fusionne ces signaux avec le questionnaire.
+2. `recommender/extraction.py` reconnaît des expressions françaises, leurs négations et le contexte qui les entoure. Par exemple, « renforcer mon dos » décrit un objectif et « j’ai mal au dos » signale une zone à ménager. `engine.resolve` fusionne ces signaux avec le questionnaire.
 3. `engine.filter_hard` applique les contraintes explicites, dont le budget, l’eau, le contact et certaines charges articulaires. Les filtres rapides de lieu, de pratique en solo et de budget s’ajoutent à ces contraintes. Le plafond le plus bas s’applique au tarif de départ indiqué dans le catalogue. Le moteur conserve les motifs d’exclusion pour expliquer la décision.
 4. `engine.recommend` calcule le score de chaque sport et classe les activités compatibles. Il présente jusqu’à cinq résultats. La page principale et l’assistant peuvent analyser un profil mis à jour lorsqu’aucune activité ne correspond.
-5. La vue **Comparer deux sports** présente les coûts, le format, le lieu, l’intensité et les objectifs de deux recommandations. `explain_ui.py` affiche les décisions, les scores et les exclusions.
+5. La vue **Comparer deux sports** présente les coûts, le format, le lieu, l’intensité et les objectifs de deux recommandations. `ui/explain_ui.py` affiche les décisions, les scores et les exclusions.
 
 ## Catalogue
 

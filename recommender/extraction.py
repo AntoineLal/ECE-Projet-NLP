@@ -6,7 +6,7 @@ Approche à base de lexiques sur texte sans accents, avec détection de la néga
 import re
 from dataclasses import dataclass, field
 
-from preprocess import fold, split_sentences
+from recommender.preprocess import fold, split_sentences
 
 
 def split_clauses(text: str) -> list[str]:

@@ -18,10 +18,10 @@ sys.path.insert(0, str(ROOT))
 
 import requests  # noqa: E402
 
-import bonus_chatbot as bc  # noqa: E402
-import bonus_llm as bl  # noqa: E402
-from engine import Recommender, UserProfile  # noqa: E402
-from llm_config import LLMSettings  # noqa: E402
+from bonus import bonus_chatbot as bc  # noqa: E402
+from bonus import bonus_llm as bl  # noqa: E402
+from recommender.engine import Recommender, UserProfile  # noqa: E402
+from bonus.llm_config import LLMSettings  # noqa: E402
 
 FAKE_KEY = "FAKE-TEST-KEY-000000"  # clé factice : vérifie qu'elle ne fuit jamais
 

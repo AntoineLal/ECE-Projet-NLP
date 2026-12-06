@@ -12,9 +12,9 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 
-import bonus_chatbot as bc  # noqa: E402
-from engine import UserProfile  # noqa: E402
-from llm_config import LLMSettings  # noqa: E402
+from bonus import bonus_chatbot as bc  # noqa: E402
+from recommender.engine import UserProfile  # noqa: E402
+from bonus.llm_config import LLMSettings  # noqa: E402
 from test_bonus import fixture  # noqa: E402
 
 
@@ -305,7 +305,7 @@ class ChatScenarios(unittest.TestCase):
 
 class EngineWithoutBonuses(unittest.TestCase):
     def test_engine_runs_without_any_bonus_module(self):
-        code = ("import sys; sys.path.insert(0, r'%s'); import engine; "
+        code = ("import sys; sys.path.insert(0, r'%s'); import recommender.engine; "
                 "print('bonus' in ' '.join(sys.modules))") % str(ROOT)
         out = subprocess.run([sys.executable, "-c", code], capture_output=True, text=True, encoding="utf-8")
         self.assertEqual(out.stdout.strip(), "False", out.stderr[-300:])

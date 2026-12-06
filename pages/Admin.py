@@ -12,10 +12,10 @@ import plotly.graph_objects as go
 import streamlit as st
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
-from benchmark import read_benchmarks, run_benchmark, run_model  # noqa: E402
-from engine import BLOCK_LABELS, DEFAULT_WEIGHTS, UserProfile  # noqa: E402
-from shared import DEFAULT_MODEL, MODELS, get_engine, model_label, normalize_model_key  # noqa: E402
-from telemetry import APP_LOG, RUNS, read_runs  # noqa: E402
+from evaluation.benchmark import read_benchmarks, run_benchmark, run_model  # noqa: E402
+from recommender.engine import BLOCK_LABELS, DEFAULT_WEIGHTS, UserProfile  # noqa: E402
+from recommender.shared import DEFAULT_MODEL, MODELS, get_engine, model_label, normalize_model_key  # noqa: E402
+from recommender.telemetry import APP_LOG, RUNS, read_runs  # noqa: E402
 
 st.set_page_config(page_title="Administration", layout="wide")
 

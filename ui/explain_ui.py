@@ -3,7 +3,7 @@ import pandas as pd
 import plotly.graph_objects as go
 import streamlit as st
 
-from engine import BLOCK_LABELS, BLOCKS
+from recommender.engine import BLOCK_LABELS, BLOCKS
 
 ICON_BLOCK = {"condition": "💪", "objectifs": "🎯", "preferences": "❤️", "contraintes": "🛡️"}
 BLOCK_HELP = {

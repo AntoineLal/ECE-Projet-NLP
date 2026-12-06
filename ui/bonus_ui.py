@@ -8,9 +8,9 @@ Ce module ne calcule rien : il affiche les résultats de `bonus_llm` et `bonus_c
 """
 import streamlit as st
 
-import bonus_chatbot as bc
-import bonus_llm as bl
-from llm_config import LLMSettings
+from bonus import bonus_chatbot as bc
+from bonus import bonus_llm as bl
+from bonus.llm_config import LLMSettings
 
 ASSISTANT_INTRO = ("Une préférence à ajouter ou une question sur un sport ? "
                    "Essayez « Je préfère pratiquer en intérieur » ou « Pourquoi ce sport ? ».")

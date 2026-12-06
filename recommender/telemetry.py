@@ -7,7 +7,7 @@ from logging.handlers import RotatingFileHandler
 from pathlib import Path
 from threading import Lock
 
-LOG_DIR = Path(__file__).parent / "data" / "logs"
+LOG_DIR = Path(__file__).resolve().parent.parent / "data" / "logs"
 RUNS = LOG_DIR / "runs.jsonl"
 APP_LOG = LOG_DIR / "app.log"
 _LOGGER_LOCK = Lock()

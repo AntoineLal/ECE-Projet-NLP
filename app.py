@@ -6,16 +6,16 @@ import pandas as pd
 import plotly.graph_objects as go
 import streamlit as st
 
-import bonus_ui
-import explain_ui
-from engine import (
+from ui import bonus_ui
+from ui import explain_ui
+from recommender.engine import (
     BLOCK_LABELS, BLOCKS, CAP_LABEL, DEFAULT_WEIGHTS, EXPERIENCE, INTENSITY_LABEL, UserProfile,
 )
-from llm_config import load_settings
-from personas import DEMO_PERSONAS
-from preprocess import normalize, preprocess
-from shared import DEFAULT_MODEL, get_engine, start_engine
-from telemetry import get_logger, log_run
+from bonus.llm_config import load_settings
+from evaluation.personas import DEMO_PERSONAS
+from recommender.preprocess import normalize, preprocess
+from recommender.shared import DEFAULT_MODEL, get_engine, start_engine
+from recommender.telemetry import get_logger, log_run
 
 st.set_page_config(page_title="Recommandation sportive", layout="wide")
 

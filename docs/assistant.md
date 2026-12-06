@@ -4,7 +4,7 @@ L’assistant dans la barre latérale aide à préciser un profil ou à poser un
 
 ## Affiner le profil
 
-1. `bonus_chatbot.py` analyse le message avec des règles. Si Gemini est activé, il peut aussi proposer un objet JSON décrivant l’intention et les changements.
+1. `bonus/bonus_chatbot.py` analyse le message avec des règles. Si Gemini est activé, il peut aussi proposer un objet JSON décrivant l’intention et les changements.
 2. Le code vérifie les types, les valeurs et le vocabulaire autorisés, puis fusionne les résultats validés.
 3. Une modification du profil déclenche un nouveau classement. Les questions sur un sport utilisent les résultats déjà disponibles.
 4. **Revenir à mon profil initial** efface les échanges de la session, restaure le profil du questionnaire et affiche à nouveau son classement. Un nouveau questionnaire remet également la conversation à zéro.
@@ -13,7 +13,7 @@ Lorsque la lecture par Gemini est active, l’appel peut inclure le message cour
 
 ## Explication personnalisée
 
-Dans la fiche d’un sport, **Obtenir une explication personnalisée** s’appuie sur la fiche, les scores et le profil structuré. Le texte libre du questionnaire reste local pour cette action. Si Gemini est disponible, `bonus_llm.py` vérifie sa réponse, notamment les chiffres et les noms de sports. En cas d’indisponibilité ou de réponse rejetée, le module génère une explication à partir des résultats calculés. Une explication déjà produite est réutilisée dans la session.
+Dans la fiche d’un sport, **Obtenir une explication personnalisée** s’appuie sur la fiche, les scores et le profil structuré. Le texte libre du questionnaire reste local pour cette action. Si Gemini est disponible, `bonus/bonus_llm.py` vérifie sa réponse, notamment les chiffres et les noms de sports. En cas d’indisponibilité ou de réponse rejetée, le module génère une explication à partir des résultats calculés. Une explication déjà produite est réutilisée dans la session.
 
 ## Configuration
 

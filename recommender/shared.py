@@ -9,8 +9,8 @@ from threading import Thread
 
 import streamlit as st
 
-from engine import CACHE_DIR, Recommender
-from telemetry import get_logger
+from recommender.engine import CACHE_DIR, Recommender
+from recommender.telemetry import get_logger
 
 # Les deux modèles comparés. hf=None : TF-IDF seul, sans réseau de neurones.
 MODELS = {

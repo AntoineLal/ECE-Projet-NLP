@@ -12,9 +12,9 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
-import bonus_chatbot as bc  # noqa: E402
-from engine import UserProfile  # noqa: E402
-from llm_config import LLMSettings  # noqa: E402
+from bonus import bonus_chatbot as bc  # noqa: E402
+from recommender.engine import UserProfile  # noqa: E402
+from bonus.llm_config import LLMSettings  # noqa: E402
 from test_bonus import fixture  # noqa: E402
 
 OFF = LLMSettings(provider="off")

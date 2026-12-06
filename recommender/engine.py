@@ -19,12 +19,12 @@ import numpy as np
 import pandas as pd
 from sklearn.feature_extraction.text import TfidfVectorizer
 
-from extraction import TextSignals, extract_signals, route_sentences
-from preprocess import fold, preprocess_str
+from recommender.extraction import TextSignals, extract_signals, route_sentences
+from recommender.preprocess import fold, preprocess_str
 
-DATA_PATH = Path(__file__).parent / "data" / "sports.xlsx"   # dataset unique
+DATA_PATH = Path(__file__).resolve().parent.parent / "data" / "sports.xlsx"   # dataset unique
 JOINTS = ["genoux", "hanches", "chevilles", "pieds", "lombaires", "cervicales", "epaules", "coudes", "poignets"]
-CACHE_DIR = Path(__file__).parent / "data" / ".cache"
+CACHE_DIR = Path(__file__).resolve().parent.parent / "data" / ".cache"
 
 BLOCKS = ["condition", "objectifs", "preferences", "contraintes"]
 BLOCK_LABELS = {"condition": "Condition physique", "objectifs": "Objectifs",
@@ -761,7 +761,7 @@ class Recommender:
         return res
 
     def _best_sentences(self, text: str):
-        from preprocess import split_sentences
+        from recommender.preprocess import split_sentences
         sents = split_sentences(text)
         if not sents or self.embedder is None:
             return None
